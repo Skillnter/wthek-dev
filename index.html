@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WTHek | RFC 7807/9457 Problem Details & HTTP Error Architecture</title>
-  <meta name="description" content="Interactive documentation, RFC 9457 Problem Details playground, framework recipe generator, and HTTP status code explorer for @wthek and http-error-kit.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-  
+  <meta name="description"
+    content="Interactive documentation, RFC 9457 Problem Details playground, framework recipe generator, and HTTP status code explorer for @wthek and http-error-kit.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -54,16 +59,20 @@
       width: 8px;
       height: 8px;
     }
+
     ::-webkit-scrollbar-track {
       background: #0f172a;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #334155;
       border-radius: 4px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: #475569;
     }
+
     pre[class*="language-"] {
       margin: 0;
       border-radius: 0.5rem;
@@ -71,26 +80,32 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
     }
+
     code[class*="language-"] {
       font-family: 'JetBrains Mono', monospace;
     }
   </style>
 </head>
-<body class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white min-h-screen flex flex-col">
+
+<body
+  class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white min-h-screen flex flex-col">
 
   <!-- Navbar -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0b0f19]/80 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-indigo-500/20">
+        <div
+          class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-indigo-500/20">
           W
         </div>
         <div class="flex flex-col">
-          <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">WTHek</span>
+          <span
+            class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">WTHek</span>
           <span class="text-[10px] text-indigo-400 font-mono -mt-1 tracking-wider uppercase">http-error-kit</span>
         </div>
-        <span class="ml-2 hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-950/80 text-indigo-300 border border-indigo-800/60">
-          v1.5.0 • RFC 9457
+        <span
+          class="ml-2 hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-950/80 text-indigo-300 border border-indigo-800/60">
+          v1.6.0 • RFC 9457
         </span>
       </div>
 
@@ -110,7 +125,8 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="https://github.com/Skillnter/http-error-kit" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700/80 transition shadow-sm">
+        <a href="https://github.com/Skillnter/http-error-kit" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700/80 transition shadow-sm">
           <i data-lucide="github" class="w-4 h-4"></i>
           <span>GitHub</span>
         </a>
@@ -120,28 +136,36 @@
 
   <!-- Hero Section -->
   <section class="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-800/60">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.18),rgba(255,255,255,0))]"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.18),rgba(255,255,255,0))]">
+    </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-800/70 text-indigo-300 text-xs font-medium mb-6">
+      <div
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-800/70 text-indigo-300 text-xs font-medium mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         RFC 7807 & RFC 9457 Compliant Error Architecture for Node.js & AI Agents
       </div>
 
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-        Never return <span class="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent font-mono">{ error: "msg" }</span> again.
+      <h1
+        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+        Never return <span class="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent font-mono">{
+          error: "msg" }</span> again.
       </h1>
 
       <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal">
-        Standardized, RFC-compliant Problem Details, zero-mutation error pipelines, validation transformers, and MCP diagnostics across every Node.js framework.
+        Standardized, RFC-compliant Problem Details, zero-mutation error pipelines, validation transformers, and MCP
+        diagnostics across every Node.js framework.
       </p>
 
       <!-- Quick Install Box -->
-      <div class="mt-8 max-w-md mx-auto bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between shadow-2xl backdrop-blur-sm">
+      <div
+        class="mt-8 max-w-md mx-auto bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between shadow-2xl backdrop-blur-sm">
         <div class="flex items-center gap-2 px-2 text-xs font-mono text-slate-300 truncate">
           <span class="text-indigo-400 select-none">$</span>
           <span id="installCmdText">npm install http-error-kit</span>
         </div>
-        <button id="copyInstallBtn" onclick="copyInstallCmd()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 flex-shrink-0">
+        <button id="copyInstallBtn" onclick="copyInstallCmd()"
+          class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 flex-shrink-0">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           <span id="copyInstallLabel">Copy</span>
         </button>
@@ -187,17 +211,26 @@
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Interactive RFC 9457 Playground</h2>
           <p class="text-slate-400 text-sm mt-1 max-w-2xl">
-            Simulate HTTP error generation and inspect the RFC 7807/9457 Problem Details JSON payload emitted by <code class="text-indigo-300 font-mono">http-error-kit</code> in real time.
+            Simulate HTTP error generation and inspect the RFC 7807/9457 Problem Details JSON payload emitted by <code
+              class="text-indigo-300 font-mono">http-error-kit</code> in real time.
           </p>
         </div>
 
         <!-- Scenario Quick Select -->
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs text-slate-400 font-medium">Presets:</span>
-          <button onclick="loadScenario('validation')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">422 Validation</button>
-          <button onclick="loadScenario('notfound')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">404 Not Found</button>
-          <button onclick="loadScenario('unauthorized')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">401 Unauthorized</button>
-          <button onclick="loadScenario('ratelimit')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">429 Rate Limit</button>
+          <button onclick="loadScenario('validation')"
+            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">422
+            Validation</button>
+          <button onclick="loadScenario('notfound')"
+            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">404
+            Not Found</button>
+          <button onclick="loadScenario('unauthorized')"
+            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">401
+            Unauthorized</button>
+          <button onclick="loadScenario('ratelimit')"
+            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">429
+            Rate Limit</button>
         </div>
       </div>
 
@@ -213,7 +246,8 @@
           <div class="space-y-3 text-xs">
             <div>
               <label class="block text-slate-400 font-medium mb-1">HTTP Status Code</label>
-              <select id="pgStatus" onchange="updatePlayground()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
+              <select id="pgStatus" onchange="updatePlayground()"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
                 <option value="422">422 Unprocessable Content</option>
                 <option value="400">400 Bad Request</option>
                 <option value="401">401 Unauthorized</option>
@@ -228,27 +262,33 @@
 
             <div>
               <label class="block text-slate-400 font-medium mb-1">Title (Short Summary)</label>
-              <input id="pgTitle" type="text" value="Unprocessable Content" oninput="updatePlayground()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+              <input id="pgTitle" type="text" value="Unprocessable Content" oninput="updatePlayground()"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
             </div>
 
             <div>
               <label class="block text-slate-400 font-medium mb-1">Detail (Specific Occurrence Explanation)</label>
-              <textarea id="pgDetail" rows="2" oninput="updatePlayground()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">The requested user object failed validation checks for required fields 'email' and 'age'.</textarea>
+              <textarea id="pgDetail" rows="2" oninput="updatePlayground()"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">The requested user object failed validation checks for required fields 'email' and 'age'.</textarea>
             </div>
 
             <div>
               <label class="block text-slate-400 font-medium mb-1">Instance (Request Endpoint URI)</label>
-              <input id="pgInstance" type="text" value="/api/v1/users/register" oninput="updatePlayground()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
+              <input id="pgInstance" type="text" value="/api/v1/users/register" oninput="updatePlayground()"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
             </div>
 
             <div>
               <label class="block text-slate-400 font-medium mb-1">Type URI (Documentation Link)</label>
-              <input id="pgType" type="text" value="https://wthek.dev/errors/validation-failed" oninput="updatePlayground()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
+              <input id="pgType" type="text" value="https://wthek.dev/errors/validation-failed"
+                oninput="updatePlayground()"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
             </div>
 
             <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
               <label class="text-slate-400 font-medium cursor-pointer flex items-center gap-2">
-                <input id="pgIncludeValidation" type="checkbox" checked onchange="updatePlayground()" class="rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0">
+                <input id="pgIncludeValidation" type="checkbox" checked onchange="updatePlayground()"
+                  class="rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0">
                 Include Validation Details (Zod/Valibot)
               </label>
             </div>
@@ -256,7 +296,8 @@
         </div>
 
         <!-- Output JSON Panel (7 cols) -->
-        <div class="lg:col-span-7 flex flex-col bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div
+          class="lg:col-span-7 flex flex-col bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
           <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
@@ -264,7 +305,8 @@
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
               <span class="text-xs font-mono text-slate-400 ml-2">Content-Type: application/problem+json</span>
             </div>
-            <button onclick="copyPlaygroundOutput()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5">
+            <button onclick="copyPlaygroundOutput()"
+              class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               <span id="copyPgLabel">Copy JSON</span>
             </button>
@@ -286,7 +328,8 @@
         </div>
         <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Framework Recipe Builder</h2>
         <p class="text-slate-400 text-sm mt-1 max-w-2xl">
-          Select your HTTP runtime and companion validation engine to get tested, copy-paste error middleware code and export 1-click agent configuration files.
+          Select your HTTP runtime and companion validation engine to get tested, copy-paste error middleware code and
+          export 1-click agent configuration files.
         </p>
       </div>
 
@@ -294,43 +337,74 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <!-- Framework Selection -->
         <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">1. Select HTTP Framework</label>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">1. Select HTTP
+            Framework</label>
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="selectFramework('express')" data-framework="express" class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition">Express</button>
-            <button onclick="selectFramework('fastify')" data-framework="fastify" class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Fastify</button>
-            <button onclick="selectFramework('hono')" data-framework="hono" class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Hono</button>
-            <button onclick="selectFramework('koa')" data-framework="koa" class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Koa</button>
-            <button onclick="selectFramework('nestjs')" data-framework="nestjs" class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">NestJS</button>
-            <button onclick="selectFramework('restify')" data-framework="restify" class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Restify</button>
+            <button onclick="selectFramework('express')" data-framework="express"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition">Express</button>
+            <button onclick="selectFramework('fastify')" data-framework="fastify"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Fastify</button>
+            <button onclick="selectFramework('hono')" data-framework="hono"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Hono</button>
+            <button onclick="selectFramework('koa')" data-framework="koa"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Koa</button>
+            <button onclick="selectFramework('nestjs')" data-framework="nestjs"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">NestJS</button>
+            <button onclick="selectFramework('restify')" data-framework="restify"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Restify</button>
+            <button onclick="selectFramework('nextjs')" data-framework="nextjs"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Next.js</button>
+            <button onclick="selectFramework('workers')" data-framework="workers"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Workers</button>
+            <button onclick="selectFramework('elysia')" data-framework="elysia"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Elysia</button>
+            <button onclick="selectFramework('oak')" data-framework="oak"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Oak</button>
+            <button onclick="selectFramework('graphql')" data-framework="graphql"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">GraphQL</button>
+            <button onclick="selectFramework('trpc')" data-framework="trpc"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">tRPC</button>
+            <button onclick="selectFramework('connect')" data-framework="connect"
+              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">ConnectRPC</button>
           </div>
         </div>
 
         <!-- Validator Selection -->
         <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">2. Select Validation Engine</label>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">2. Select Validation
+            Engine</label>
           <div class="grid grid-cols-4 gap-2">
-            <button onclick="selectValidator('zod')" data-validator="zod" class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition">Zod</button>
-            <button onclick="selectValidator('typebox')" data-validator="typebox" class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">TypeBox</button>
-            <button onclick="selectValidator('valibot')" data-validator="valibot" class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Valibot</button>
-            <button onclick="selectValidator('none')" data-validator="none" class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">None</button>
+            <button onclick="selectValidator('zod')" data-validator="zod"
+              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition">Zod</button>
+            <button onclick="selectValidator('typebox')" data-validator="typebox"
+              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">TypeBox</button>
+            <button onclick="selectValidator('valibot')" data-validator="valibot"
+              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Valibot</button>
+            <button onclick="selectValidator('none')" data-validator="none"
+              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">None</button>
           </div>
         </div>
       </div>
 
       <!-- Generated Recipe Box -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-        <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div
+          class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <span id="recipeTitle" class="text-sm font-semibold text-white">Express + Zod Configuration</span>
-            <span id="recipePackagesBadge" class="text-[11px] font-mono text-indigo-400 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800/60">4 Packages</span>
+            <span id="recipePackagesBadge"
+              class="text-[11px] font-mono text-indigo-400 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800/60">4
+              Packages</span>
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="copyRecipeCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5 border border-slate-700">
+            <button onclick="copyRecipeCode()"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5 border border-slate-700">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
               <span id="copyRecipeLabel">Copy Recipe</span>
             </button>
-            <button onclick="downloadCursorRules()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+            <button onclick="downloadCursorRules()"
+              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Download .cursorrules</span>
             </button>
@@ -354,24 +428,37 @@
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">HTTP Status Code Explorer</h2>
           <p class="text-slate-400 text-sm mt-1 max-w-2xl">
-            Complete, searchable status code directory powered by <code class="text-indigo-300 font-mono">http-response-status-code</code>. Includes required RFC response headers and companion error class mapping.
+            Complete, searchable status code directory powered by <code
+              class="text-indigo-300 font-mono">http-response-status-code</code>. Includes required RFC response headers
+            and companion error class mapping.
           </p>
         </div>
 
         <!-- Search Bar -->
         <div class="relative w-full md:w-80">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
-          <input id="statusSearch" type="text" placeholder="Search by code or phrase (e.g. 404, Teapot, Not Found)..." oninput="filterStatusCodes()" class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+          <input id="statusSearch" type="text" placeholder="Search by code or phrase (e.g. 404, Teapot, Not Found)..."
+            oninput="filterStatusCodes()"
+            class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
         </div>
       </div>
 
       <!-- Category Filter Pills -->
       <div class="flex flex-wrap items-center gap-2 mb-6">
-        <button onclick="setStatusCategory('all')" data-cat="all" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white transition">All</button>
-        <button onclick="setStatusCategory('4xx')" data-cat="4xx" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">4xx Client Errors</button>
-        <button onclick="setStatusCategory('5xx')" data-cat="5xx" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">5xx Server Errors</button>
-        <button onclick="setStatusCategory('2xx')" data-cat="2xx" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">2xx Success</button>
-        <button onclick="setStatusCategory('3xx')" data-cat="3xx" class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">3xx Redirection</button>
+        <button onclick="setStatusCategory('all')" data-cat="all"
+          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white transition">All</button>
+        <button onclick="setStatusCategory('4xx')" data-cat="4xx"
+          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">4xx
+          Client Errors</button>
+        <button onclick="setStatusCategory('5xx')" data-cat="5xx"
+          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">5xx
+          Server Errors</button>
+        <button onclick="setStatusCategory('2xx')" data-cat="2xx"
+          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">2xx
+          Success</button>
+        <button onclick="setStatusCategory('3xx')" data-cat="3xx"
+          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">3xx
+          Redirection</button>
       </div>
 
       <!-- Status Code Grid -->
@@ -381,14 +468,14 @@
     </div>
   </section>
 
-  <!-- Complete Ecosystem (15 Packages) -->
+  <!-- Complete Ecosystem (22 Packages) -->
   <section id="ecosystem" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10 text-center max-w-3xl mx-auto">
         <div class="flex items-center justify-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
           <i data-lucide="layers" class="w-4 h-4"></i> Complete Portfolio
         </div>
-        <h2 class="text-3xl font-bold text-white mt-1">The 15 Packages of @wthek</h2>
+        <h2 class="text-3xl font-bold text-white mt-1">The 22 Packages of @wthek</h2>
         <p class="text-slate-400 text-sm mt-2">
           Modular, single-responsibility libraries engineered for zero bloat and maximum interoperability.
         </p>
@@ -402,11 +489,25 @@
           </div>
           <ul class="space-y-2.5 text-xs">
             <li class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80">
-              <span class="font-mono text-indigo-300 font-semibold">http-error-kit</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-indigo-300 font-semibold">http-error-kit</span>
+                <div class="flex items-center gap-2 text-[11px]">
+                  <a href="https://github.com/Skillnter/http-error-kit" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                  <span class="text-slate-700">•</span>
+                  <a href="https://www.npmjs.com/package/http-error-kit" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+                </div>
+              </div>
               <p class="text-slate-400 mt-0.5">Core RFC 7807/9457 error architecture & KitHttpError primitives.</p>
             </li>
             <li class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80">
-              <span class="font-mono text-indigo-300 font-semibold">http-response-status-code</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-indigo-300 font-semibold">http-response-status-code</span>
+                <div class="flex items-center gap-2 text-[11px]">
+                  <a href="https://github.com/Skillnter/http-response-status-code" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                  <span class="text-slate-700">•</span>
+                  <a href="https://www.npmjs.com/package/http-response-status-code" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+                </div>
+              </div>
               <p class="text-slate-400 mt-0.5">Canonical RFC 9110 status codes, headers, and metadata mappings.</p>
             </li>
           </ul>
@@ -418,23 +519,85 @@
             <i data-lucide="server" class="w-4 h-4"></i> Framework Middlewares
           </div>
           <ul class="space-y-2 text-xs">
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-emerald-300 font-semibold">@wthek/express-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-express-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/express-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-emerald-300 font-semibold">@wthek/fastify-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-fastify-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/fastify-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-emerald-300 font-semibold">@wthek/hono-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-hono-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/hono-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-emerald-300 font-semibold">@wthek/koa-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-koa-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/koa-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-emerald-300 font-semibold">@wthek/nestjs-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-nestjs-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/nestjs-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-emerald-300 font-semibold">@wthek/restify-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-restify-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/restify-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-emerald-300 font-semibold">@wthek/next-error-handler</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-next-error-handler" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/next-error-handler" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-emerald-300 font-semibold">@wthek/workers-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-workers-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/workers-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-emerald-300 font-semibold">@wthek/elysia-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-elysia-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/elysia-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-emerald-300 font-semibold">@wthek/oak-middleware</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-oak-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/oak-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
           </ul>
         </div>
@@ -442,29 +605,88 @@
         <!-- Validation & AI Diagnostics -->
         <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
           <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm">
-            <i data-lucide="bot" class="w-4 h-4"></i> Transformers & AI MCP
+            <i data-lucide="bot" class="w-4 h-4"></i> Transformers, Protocols & AI MCP
           </div>
           <ul class="space-y-2 text-xs">
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/zod-transformer</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-zod-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/zod-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/zod-express-interceptor</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-zod-express-interceptor" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/zod-express-interceptor" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/typebox-transformer</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-typebox-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/typebox-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/valibot-transformer</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-valibot-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/valibot-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/mcp</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-mcp" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/mcp" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/mcp-error-formatter</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-mcp-error-formatter" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/mcp-error-formatter" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80">
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-amber-300 font-semibold">@wthek/graphql-error-formatter</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-graphql-error-formatter" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/graphql-error-formatter" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-amber-300 font-semibold">@wthek/trpc-transformer</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-trpc-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/trpc-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-amber-300 font-semibold">@wthek/connect-interceptor</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-connect-interceptor" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/connect-interceptor" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
+            </li>
+            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
               <span class="font-mono text-amber-300 font-semibold">@wthek/error-handling</span>
+              <div class="flex items-center gap-2 text-[11px] shrink-0">
+                <a href="https://github.com/Skillnter/wthek-error-handling" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://www.npmjs.com/package/@wthek/error-handling" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
+              </div>
             </li>
           </ul>
         </div>
@@ -476,15 +698,19 @@
   <footer class="mt-auto border-t border-slate-800 bg-[#070a11] py-8 text-xs text-slate-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
-        <div class="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs text-white">W</div>
+        <div class="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs text-white">W
+        </div>
         <span class="font-medium text-slate-400">WTHek & http-error-kit Ecosystem</span>
         <span>•</span>
         <span>MIT Licensed</span>
       </div>
       <div class="flex items-center gap-6">
-        <a href="https://github.com/Skillnter" target="_blank" class="hover:text-indigo-400 transition">GitHub Organization</a>
-        <a href="https://www.npmjs.com/package/http-error-kit" target="_blank" class="hover:text-indigo-400 transition">npm Registry</a>
-        <a href="https://github.com/sponsors/Skillnter" target="_blank" class="hover:text-rose-400 transition flex items-center gap-1">
+        <a href="https://github.com/Skillnter" target="_blank" class="hover:text-indigo-400 transition">GitHub
+          Organization</a>
+        <a href="https://www.npmjs.com/package/http-error-kit" target="_blank"
+          class="hover:text-indigo-400 transition">npm Registry</a>
+        <a href="https://github.com/sponsors/Skillnter" target="_blank"
+          class="hover:text-rose-400 transition flex items-center gap-1">
           <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500"></i> Sponsor
         </a>
       </div>
@@ -887,6 +1113,127 @@ server.get("/items/:id", (req, res, next) => {
 
 server.listen(8080);`
         }
+      },
+      nextjs: {
+        none: {
+          title: "Next.js App Router & Server Actions",
+          packages: ["@wthek/next-error-handler", "http-error-kit"],
+          code: `import { NotFoundError } from "http-error-kit";
+import { KitNextRouteHandler, KitNextServerAction } from "@wthek/next-error-handler";
+
+export const GET = KitNextRouteHandler(
+  async (_req: Request) => {
+    throw new NotFoundError("Resource not found");
+  },
+  { log: true, handleUnknownErrors: true }
+);
+
+export const updateItem = KitNextServerAction(async (id: string) => {
+  if (!id) throw new NotFoundError("Missing ID");
+  return { updated: true };
+});`
+        }
+      },
+      workers: {
+        none: {
+          title: "Cloudflare Workers Fetch Handler",
+          packages: ["@wthek/workers-middleware", "http-error-kit"],
+          code: `import { NotFoundError } from "http-error-kit";
+import { KitWorkersMiddleware } from "@wthek/workers-middleware";
+
+export default {
+  fetch: KitWorkersMiddleware(
+    async (request: Request) => {
+      throw new NotFoundError("Worker route not found");
+    },
+    { log: true, handleUnknownErrors: true }
+  ),
+};`
+        }
+      },
+      elysia: {
+        none: {
+          title: "Bun + Elysia.js Error Middleware",
+          packages: ["@wthek/elysia-middleware", "http-error-kit"],
+          code: `import { Elysia } from "elysia";
+import { NotFoundError } from "http-error-kit";
+import { KitElysiaMiddleware } from "@wthek/elysia-middleware";
+
+const app = new Elysia();
+KitElysiaMiddleware(app, { log: true, handleUnknownErrors: true });
+
+app.get("/items/:id", () => {
+  throw new NotFoundError("Item not found");
+});
+
+app.listen(3000);`
+        }
+      },
+      oak: {
+        none: {
+          title: "Deno + Oak Error Middleware",
+          packages: ["@wthek/oak-middleware", "http-error-kit"],
+          code: `import { Application, Router } from "jsr:@oak/oak";
+import { NotFoundError } from "npm:http-error-kit";
+import { KitOakMiddleware } from "npm:@wthek/oak-middleware";
+
+const app = new Application();
+app.use(KitOakMiddleware({ log: true, handleUnknownErrors: true }));
+
+const router = new Router();
+router.get("/items/:id", () => {
+  throw new NotFoundError("Item not found");
+});
+
+app.use(router.routes());`
+        }
+      },
+      graphql: {
+        none: {
+          title: "Apollo Server / GraphQL Yoga Formatter",
+          packages: ["@wthek/graphql-error-formatter", "http-error-kit"],
+          code: `import { ApolloServer } from "@apollo/server";
+import { formatGraphQLError } from "@wthek/graphql-error-formatter";
+
+const server = new ApolloServer({
+  typeDefs,
+  resolvers,
+  formatError: (formattedError, error) =>
+    formatGraphQLError(formattedError, error, {
+      log: true,
+      maskUnknownErrors: true,
+    }),
+});`
+        }
+      },
+      trpc: {
+        none: {
+          title: "tRPC Bidirectional Error Transformer",
+          packages: ["@wthek/trpc-transformer", "http-error-kit"],
+          code: `import { TRPCError } from "@trpc/server";
+import { toTRPCErrorShape, fromTRPCError } from "@wthek/trpc-transformer";
+
+const shape = toTRPCErrorShape(error);
+if (shape) {
+  throw new TRPCError({ code: shape.code, message: shape.message, cause: error });
+}
+
+const kitError = fromTRPCError(trpcError);`
+        }
+      },
+      connect: {
+        none: {
+          title: "ConnectRPC / gRPC Error Interceptor",
+          packages: ["@wthek/connect-interceptor", "http-error-kit"],
+          code: `import { KitConnectInterceptor, fromConnectError } from "@wthek/connect-interceptor";
+
+const interceptors = [
+  KitConnectInterceptor({
+    log: true,
+    handleUnknownErrors: true,
+  }),
+];`
+        }
       }
     };
 
@@ -920,7 +1267,7 @@ server.listen(8080);`
 
       document.getElementById('recipeTitle').innerText = data.title;
       document.getElementById('recipePackagesBadge').innerText = data.packages.length + ' Packages: ' + data.packages.join(', ');
-      
+
       const codeEl = document.getElementById('recipeCode');
       codeEl.textContent = data.code;
       Prism.highlightElement(codeEl);
@@ -935,10 +1282,13 @@ server.listen(8080);`
     }
 
     function downloadCursorRules() {
+      const fwData = recipes[currentFramework] || recipes.express;
+      const data = fwData[currentValidator] || fwData['none'] || recipes.express.zod;
+      const primaryPkg = data.packages[0] || `@wthek/${currentFramework}-middleware`;
       const content = `# WTHek Architecture Rules for ${currentFramework.toUpperCase()}
 - Format ALL API errors using RFC 7807/9457 Problem Details.
 - Never return raw \`{ error: "message" }\` JSON structures.
-- Use \`@wthek/${currentFramework}-middleware\` and \`http-error-kit\` classes (NotFoundError, BadRequestError, etc.).
+- Use \`${primaryPkg}\` and \`http-error-kit\` classes (NotFoundError, BadRequestError, etc.).
 - Ensure validation pipelines transform field errors using standard invalidParams format.
 - Use HTTP status constants from \`http-response-status-code\`.`;
 
@@ -1018,7 +1368,7 @@ server.listen(8080);`
 
         const card = document.createElement('div');
         card.className = 'p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 hover:border-slate-700 transition flex flex-col justify-between';
-        
+
         let headerBadges = item.headers.length > 0
           ? item.headers.map(h => `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-indigo-300 border border-slate-800">${h}</span>`).join(' ')
           : '<span class="text-[10px] text-slate-600 font-mono">None</span>';
@@ -1056,4 +1406,5 @@ server.listen(8080);`
     renderStatusCodes();
   </script>
 </body>
+
 </html>

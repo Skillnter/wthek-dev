@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WTHek | RFC 7807/9457 Problem Details & HTTP Error Architecture</title>
+  <title>WTHek | HTTP error handling for every Node.js framework, with RFC 9457 Problem Details</title>
   <meta name="description"
-    content="Interactive documentation, RFC 9457 Problem Details playground, framework recipe generator, and HTTP status code explorer for @wthek and http-error-kit.">
+    content="Set up http-error-kit and @wthek 2.x error handling with one command. Verified recipes for 16 frameworks, a live RFC 9457 Problem Details playground, an HTTP status code explorer, and tools for AI coding agents.">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 
@@ -28,16 +28,6 @@
             sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
-          }
         }
       }
     }
@@ -53,25 +43,15 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
 
+  <!-- Generated from the published packages by scripts/build-data.mjs -->
+  <script src="data/site-data.js"></script>
+  <script src="vendor/http-error-kit.js"></script>
+
   <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
     pre[class*="language-"] {
       margin: 0;
@@ -81,9 +61,9 @@
       font-size: 0.85rem;
     }
 
-    code[class*="language-"] {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    code[class*="language-"] { font-family: 'JetBrains Mono', monospace; }
+
+    pre { overflow-x: auto; }
   </style>
 </head>
 
@@ -93,7 +73,7 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0b0f19]/80 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+      <a href="#" class="flex items-center gap-3">
         <div
           class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-indigo-500/20">
           W
@@ -105,36 +85,43 @@
         </div>
         <span
           class="ml-2 hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-950/80 text-indigo-300 border border-indigo-800/60">
-          v1.6.0 • RFC 9457
+          2.x • RFC 9457
         </span>
-      </div>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#get-started" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="rocket" class="w-4 h-4"></i> Get started
+        </a>
         <a href="#playground" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
           <i data-lucide="play" class="w-4 h-4"></i> Playground
         </a>
         <a href="#recipes" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
-          <i data-lucide="code" class="w-4 h-4"></i> Framework Recipes
+          <i data-lucide="code" class="w-4 h-4"></i> Recipes
         </a>
         <a href="#status-codes" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
-          <i data-lucide="compass" class="w-4 h-4"></i> Status Explorer
+          <i data-lucide="compass" class="w-4 h-4"></i> Status codes
         </a>
-        <a href="#ecosystem" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
-          <i data-lucide="box" class="w-4 h-4"></i> Ecosystem
+        <a href="#agents" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="bot" class="w-4 h-4"></i> AI agents
+        </a>
+        <a href="#packages" class="hover:text-indigo-400 transition-colors flex items-center gap-1.5">
+          <i data-lucide="box" class="w-4 h-4"></i> Packages
         </a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="https://github.com/Skillnter/http-error-kit" target="_blank" rel="noopener noreferrer"
-          class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700/80 transition shadow-sm">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span>GitHub</span>
-        </a>
-      </div>
+      <a href="https://github.com/Skillnter/http-error-kit" target="_blank" rel="noopener noreferrer"
+        class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700/80 transition shadow-sm">
+        <svg viewBox="0 0 16 16" class="w-4 h-4" fill="currentColor" aria-hidden="true">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+        <span>GitHub</span>
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <section class="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-800/60">
     <div
       class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.18),rgba(255,255,255,0))]">
@@ -143,7 +130,7 @@
       <div
         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-800/70 text-indigo-300 text-xs font-medium mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        RFC 7807 & RFC 9457 Compliant Error Architecture for Node.js & AI Agents
+        http-error-kit 2.0 and every @wthek package are out
       </div>
 
       <h1
@@ -153,149 +140,203 @@
       </h1>
 
       <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal">
-        Standardized, RFC-compliant Problem Details, zero-mutation error pipelines, validation transformers, and MCP
-        diagnostics across every Node.js framework.
+        Throw <code class="font-mono text-indigo-300">NotFoundError</code>, and every framework answers with the right
+        status, headers and body, as JSON or RFC 9457 Problem Details. Unknown errors never leak, and validation errors
+        become a clean 400.
       </p>
 
-      <!-- Quick Install Box -->
-      <div
-        class="mt-8 max-w-md mx-auto bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between shadow-2xl backdrop-blur-sm">
-        <div class="flex items-center gap-2 px-2 text-xs font-mono text-slate-300 truncate">
-          <span class="text-indigo-400 select-none">$</span>
-          <span id="installCmdText">npm install http-error-kit</span>
+      <!-- Quick start -->
+      <div class="mt-8 max-w-lg mx-auto">
+        <div class="flex justify-center gap-1.5 mb-2" id="runnerTabs"></div>
+        <div
+          class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between shadow-2xl backdrop-blur-sm">
+          <div class="flex items-center gap-2 px-2 text-sm font-mono text-slate-200 truncate">
+            <span class="text-indigo-400 select-none">$</span>
+            <span id="installCmdText">npx @wthek/cli init</span>
+          </div>
+          <button onclick="copyText(document.getElementById('installCmdText').innerText, this)"
+            class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 flex-shrink-0">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy</span>
+          </button>
         </div>
-        <button id="copyInstallBtn" onclick="copyInstallCmd()"
-          class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 flex-shrink-0">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span id="copyInstallLabel">Copy</span>
-        </button>
+        <p class="text-xs text-slate-500 mt-2">Detects your framework and validator, installs the 2.x packages and
+          writes a verified setup. It asks before changing anything.</p>
       </div>
 
-      <!-- Feature Badges -->
+      <!-- Feature badges -->
       <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto text-left">
         <div class="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800/80">
           <div class="flex items-center gap-2 text-indigo-400 font-semibold text-sm">
             <i data-lucide="shield-check" class="w-4 h-4"></i> RFC 9457
           </div>
-          <p class="text-xs text-slate-400 mt-1">Full standard Problem Details with zero schema drift.</p>
+          <p class="text-xs text-slate-400 mt-1">Problem Details with one call, sent as application/problem+json.</p>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800/80">
           <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
-            <i data-lucide="cpu" class="w-4 h-4"></i> 6 Frameworks
+            <i data-lucide="cpu" class="w-4 h-4"></i> <span data-stat="recipes"></span> recipes
           </div>
-          <p class="text-xs text-slate-400 mt-1">Express, Fastify, Hono, Koa, NestJS, Restify.</p>
+          <p class="text-xs text-slate-400 mt-1"><span data-stat="frameworks"></span> frameworks, with Zod, Valibot or
+            TypeBox. Each one is tested.</p>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800/80">
           <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm">
-            <i data-lucide="bot" class="w-4 h-4"></i> Agent Ready
+            <i data-lucide="bot" class="w-4 h-4"></i> Agent ready
           </div>
-          <p class="text-xs text-slate-400 mt-1">Native MCP server, `.cursorrules`, and agent skills.</p>
+          <p class="text-xs text-slate-400 mt-1">An MCP server, an agent skill and rules for your editor.</p>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800/80">
           <div class="flex items-center gap-2 text-cyan-400 font-semibold text-sm">
-            <i data-lucide="zap" class="w-4 h-4"></i> Zero Deps
+            <i data-lucide="layers" class="w-4 h-4"></i> ESM and CJS
           </div>
-          <p class="text-xs text-slate-400 mt-1">Ultra-lightweight core with instant start times.</p>
+          <p class="text-xs text-slate-400 mt-1">Both builds in every package, safe to mix in one app.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive RFC 9457 Playground -->
-  <section id="playground" class="py-16 border-b border-slate-800">
+  <!-- Get started -->
+  <section id="get-started" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
-            <i data-lucide="sparkles" class="w-4 h-4"></i> Live Sandbox
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Interactive RFC 9457 Playground</h2>
-          <p class="text-slate-400 text-sm mt-1 max-w-2xl">
-            Simulate HTTP error generation and inspect the RFC 7807/9457 Problem Details JSON payload emitted by <code
-              class="text-indigo-300 font-mono">http-error-kit</code> in real time.
-          </p>
+      <div class="mb-8">
+        <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
+          <i data-lucide="rocket" class="w-4 h-4"></i> Get started
         </div>
-
-        <!-- Scenario Quick Select -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs text-slate-400 font-medium">Presets:</span>
-          <button onclick="loadScenario('validation')"
-            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">422
-            Validation</button>
-          <button onclick="loadScenario('notfound')"
-            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">404
-            Not Found</button>
-          <button onclick="loadScenario('unauthorized')"
-            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">401
-            Unauthorized</button>
-          <button onclick="loadScenario('ratelimit')"
-            class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 border border-slate-700 transition">429
-            Rate Limit</button>
-        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Set up in one command</h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-2xl">
+          <code class="text-indigo-300 font-mono">@wthek/cli</code> reads your <code
+            class="font-mono">package.json</code> or <code class="font-mono">deno.json</code> and sets up the
+          packages for your stack.
+        </p>
       </div>
 
-      <!-- Playground Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Control Panel (5 cols) -->
-        <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
-          <h3 class="text-sm font-semibold text-slate-200 flex items-center justify-between">
-            <span>Error Configuration</span>
-            <span class="text-[11px] font-mono text-indigo-400">KitHttpError Config</span>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-xs flex items-center justify-center">1</span>
+            Run <code class="font-mono text-indigo-300">init</code>
           </h3>
+          <ul class="mt-4 space-y-2 text-xs text-slate-400 list-disc pl-4">
+            <li>Detects the framework and validator.</li>
+            <li>Installs the matching <code class="font-mono">@wthek</code> 2.x packages with your package manager.</li>
+            <li>Writes the verified recipe to <code class="font-mono">.wthek/</code>, to copy from.</li>
+            <li>Adds editor rules, the agent skill and the MCP server.</li>
+          </ul>
+          <pre class="mt-4"><code class="language-bash">npx @wthek/cli init --dry-run   # see the plan
+npx @wthek/cli init             # apply, after you confirm</code></pre>
+        </div>
 
-          <div class="space-y-3 text-xs">
-            <div>
-              <label class="block text-slate-400 font-medium mb-1">HTTP Status Code</label>
-              <select id="pgStatus" onchange="updatePlayground()"
-                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono">
-                <option value="422">422 Unprocessable Content</option>
-                <option value="400">400 Bad Request</option>
-                <option value="401">401 Unauthorized</option>
-                <option value="403">403 Forbidden</option>
-                <option value="404">404 Not Found</option>
-                <option value="409">409 Conflict</option>
-                <option value="429">429 Too Many Requests</option>
-                <option value="500">500 Internal Server Error</option>
-                <option value="503">503 Service Unavailable</option>
-              </select>
-            </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-xs flex items-center justify-center">2</span>
+            Throw named errors
+          </h3>
+          <p class="mt-4 text-xs text-slate-400">The error middleware answers with the error's status, headers and
+            body. Anything else becomes a 500 that reveals nothing.</p>
+          <pre class="mt-4"><code class="language-typescript">import { NotFoundError } from "http-error-kit";
 
-            <div>
-              <label class="block text-slate-400 font-medium mb-1">Title (Short Summary)</label>
-              <input id="pgTitle" type="text" value="Unprocessable Content" oninput="updatePlayground()"
-                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
-            </div>
+app.get("/users/:id", async (req) => {
+  throw new NotFoundError("User not found");
+});
+// 404 { "statusCode": 404, "message": "User not found" }</code></pre>
+        </div>
 
-            <div>
-              <label class="block text-slate-400 font-medium mb-1">Detail (Specific Occurrence Explanation)</label>
-              <textarea id="pgDetail" rows="2" oninput="updatePlayground()"
-                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">The requested user object failed validation checks for required fields 'email' and 'age'.</textarea>
-            </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-xs flex items-center justify-center">3</span>
+            Choose the format
+          </h3>
+          <p class="mt-4 text-xs text-slate-400">One line at startup switches every error to RFC 9457 Problem
+            Details. Try it in the playground below.</p>
+          <pre class="mt-4"><code class="language-typescript">import { KitHttpErrorConfig } from "http-error-kit";
 
-            <div>
-              <label class="block text-slate-400 font-medium mb-1">Instance (Request Endpoint URI)</label>
-              <input id="pgInstance" type="text" value="/api/v1/users/register" oninput="updatePlayground()"
-                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
-            </div>
+KitHttpErrorConfig.useProblemDetails();</code></pre>
+          <p class="mt-4 text-xs text-slate-400">
+            Coming from 1.x? 2.0.0 has breaking changes: read the
+            <a class="text-indigo-300 hover:text-indigo-200 underline"
+              href="https://github.com/Skillnter/wthek-error-handling/blob/main/skills/wthek-error-handling/references/upgrading.md"
+              target="_blank" rel="noopener noreferrer">upgrade guide</a>.
+            <code class="font-mono">init</code> finds 1.x packages and offers to upgrade them.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div>
-              <label class="block text-slate-400 font-medium mb-1">Type URI (Documentation Link)</label>
-              <input id="pgType" type="text" value="https://wthek.dev/errors/validation-failed"
-                oninput="updatePlayground()"
-                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
-            </div>
+  <!-- Playground -->
+  <section id="playground" class="py-16 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Live sandbox
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Error response playground</h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-2xl">
+          Build an error and see the response the <code class="text-indigo-300 font-mono">@wthek</code> adapters
+          send. It runs <code class="text-indigo-300 font-mono">http-error-kit</code> <span
+            id="hekVersion"></span> itself, in your browser.
+        </p>
+      </div>
 
-            <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
-              <label class="text-slate-400 font-medium cursor-pointer flex items-center gap-2">
-                <input id="pgIncludeValidation" type="checkbox" checked onchange="updatePlayground()"
-                  class="rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0">
-                Include Validation Details (Zod/Valibot)
-              </label>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Controls -->
+        <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl text-xs">
+          <div>
+            <label class="block text-slate-400 font-medium mb-1">Format</label>
+            <div class="grid grid-cols-2 gap-2" id="pgFormat">
+              <button data-format="problem" onclick="setFormat('problem')">Problem Details (RFC 9457)</button>
+              <button data-format="json" onclick="setFormat('json')">Default JSON</button>
             </div>
+          </div>
+
+          <div>
+            <label for="pgClass" class="block text-slate-400 font-medium mb-1">Error class</label>
+            <select id="pgClass" onchange="onClassChange()"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono"></select>
+          </div>
+
+          <div>
+            <label for="pgMessage" class="block text-slate-400 font-medium mb-1">Message</label>
+            <input id="pgMessage" type="text" value="User 42 not found" oninput="updatePlayground()"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div>
+            <label for="pgDetails" class="block text-slate-400 font-medium mb-1">Details</label>
+            <select id="pgDetails" onchange="updatePlayground()"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="none">None</option>
+              <option value="object" selected>An object: { userId: "42" }</option>
+              <option value="issues">Validation issues, as the Zod, Valibot and TypeBox transformers send them</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pgInstance" class="block text-slate-400 font-medium mb-1">Instance (Problem Details only)</label>
+            <input id="pgInstance" type="text" value="/api/v1/users/42" oninput="updatePlayground()"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div id="pgHeaderRow" class="hidden">
+            <label for="pgHeaderValue" class="block text-slate-400 font-medium mb-1">
+              Header <code id="pgHeaderName" class="font-mono text-indigo-300"></code> (<span
+                id="pgHeaderWhy"></span>)
+            </label>
+            <input id="pgHeaderValue" type="text" oninput="updatePlayground()"
+              class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-indigo-500">
+          </div>
+
+          <div class="pt-3 border-t border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-slate-400 font-medium">Code</span>
+              <button onclick="copyText(document.getElementById('pgCode').textContent, this)"
+                class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Copy</button>
+            </div>
+            <pre><code id="pgCode" class="language-typescript"></code></pre>
           </div>
         </div>
 
-        <!-- Output JSON Panel (7 cols) -->
+        <!-- Response -->
         <div
           class="lg:col-span-7 flex flex-col bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
           <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
@@ -303,394 +344,212 @@
               <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              <span class="text-xs font-mono text-slate-400 ml-2">Content-Type: application/problem+json</span>
+              <span class="text-xs font-mono text-slate-400 ml-2">Response</span>
             </div>
-            <button onclick="copyPlaygroundOutput()"
+            <button onclick="copyText(document.getElementById('pgBody').textContent, this)"
               class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span id="copyPgLabel">Copy JSON</span>
+              <span>Copy JSON</span>
             </button>
           </div>
           <div class="p-4 flex-1 bg-[#090d16] overflow-x-auto">
-            <pre><code id="playgroundCode" class="language-json"></code></pre>
+            <pre id="pgHead" class="font-mono text-[0.85rem] text-slate-300 mb-3 whitespace-pre"></pre>
+            <pre><code id="pgBody" class="language-json"></code></pre>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Framework Recipe Builder -->
+  <!-- Recipes -->
   <section id="recipes" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
         <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
-          <i data-lucide="cpu" class="w-4 h-4"></i> Production Boilerplate Generator
+          <i data-lucide="cpu" class="w-4 h-4"></i> Verified recipes
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Framework Recipe Builder</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Recipe builder</h2>
         <p class="text-slate-400 text-sm mt-1 max-w-2xl">
-          Select your HTTP runtime and companion validation engine to get tested, copy-paste error middleware code and
-          export 1-click agent configuration files.
+          The same recipes <code class="font-mono text-indigo-300">npx @wthek/cli init</code> writes and AI agents get
+          from the MCP server, from <code class="font-mono">@wthek/mcp</code> <span id="mcpVersion"></span>. Each one
+          is type-checked and answers real requests in our tests.
         </p>
       </div>
 
-      <!-- Selectors -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <!-- Framework Selection -->
-        <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">1. Select HTTP
-            Framework</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="selectFramework('express')" data-framework="express"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition">Express</button>
-            <button onclick="selectFramework('fastify')" data-framework="fastify"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Fastify</button>
-            <button onclick="selectFramework('hono')" data-framework="hono"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Hono</button>
-            <button onclick="selectFramework('koa')" data-framework="koa"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Koa</button>
-            <button onclick="selectFramework('nestjs')" data-framework="nestjs"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">NestJS</button>
-            <button onclick="selectFramework('restify')" data-framework="restify"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Restify</button>
-            <button onclick="selectFramework('nextjs')" data-framework="nextjs"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Next.js</button>
-            <button onclick="selectFramework('workers')" data-framework="workers"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Workers</button>
-            <button onclick="selectFramework('elysia')" data-framework="elysia"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Elysia</button>
-            <button onclick="selectFramework('oak')" data-framework="oak"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Oak</button>
-            <button onclick="selectFramework('graphql')" data-framework="graphql"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">GraphQL</button>
-            <button onclick="selectFramework('trpc')" data-framework="trpc"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">tRPC</button>
-            <button onclick="selectFramework('connect')" data-framework="connect"
-              class="fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">ConnectRPC</button>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="md:col-span-2 p-4 rounded-xl bg-slate-900/70 border border-slate-800">
+          <span class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">1. Framework</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="fwButtons"></div>
         </div>
-
-        <!-- Validator Selection -->
         <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800">
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">2. Select Validation
-            Engine</label>
-          <div class="grid grid-cols-4 gap-2">
-            <button onclick="selectValidator('zod')" data-validator="zod"
-              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition">Zod</button>
-            <button onclick="selectValidator('typebox')" data-validator="typebox"
-              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">TypeBox</button>
-            <button onclick="selectValidator('valibot')" data-validator="valibot"
-              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">Valibot</button>
-            <button onclick="selectValidator('none')" data-validator="none"
-              class="val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition">None</button>
-          </div>
+          <span class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">2. Validator</span>
+          <div class="grid grid-cols-2 gap-2" id="valButtons"></div>
         </div>
       </div>
 
-      <!-- Generated Recipe Box -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
         <div
           class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span id="recipeTitle" class="text-sm font-semibold text-white">Express + Zod Configuration</span>
-            <span id="recipePackagesBadge"
-              class="text-[11px] font-mono text-indigo-400 bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800/60">4
-              Packages</span>
+          <div class="min-w-0">
+            <div id="recipeTitle" class="text-sm font-semibold text-white"></div>
+            <div id="recipeDescription" class="text-xs text-slate-400 mt-0.5"></div>
           </div>
-
-          <div class="flex items-center gap-2">
-            <button onclick="copyRecipeCode()"
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyText(currentRecipe().code, this)"
               class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5 border border-slate-700">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span id="copyRecipeLabel">Copy Recipe</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span>Copy recipe</span>
             </button>
-            <button onclick="downloadCursorRules()"
+            <button onclick="downloadRules()"
               class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Download .cursorrules</span>
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> <span>Download .cursorrules</span>
             </button>
           </div>
         </div>
 
-        <div class="p-4 bg-[#090d16] overflow-x-auto">
-          <pre><code id="recipeCode" class="language-typescript"></code></pre>
+        <div class="grid grid-cols-1 lg:grid-cols-3">
+          <div class="lg:col-span-2 p-4 bg-[#090d16] overflow-x-auto border-b lg:border-b-0 lg:border-r border-slate-800">
+            <pre><code id="recipeCode" class="language-typescript"></code></pre>
+          </div>
+          <div class="p-5 space-y-5 text-xs">
+            <div>
+              <div class="text-slate-300 font-semibold mb-2">Install</div>
+              <div class="flex items-start gap-2">
+                <pre class="flex-1 font-mono text-[11px] text-slate-200 bg-slate-950 border border-slate-800 rounded-lg p-2.5 whitespace-pre-wrap break-all" id="recipeInstall"></pre>
+                <button onclick="copyText(document.getElementById('recipeInstall').textContent, this)"
+                  class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Copy</button>
+              </div>
+            </div>
+            <div>
+              <div class="text-slate-300 font-semibold mb-2">Or let the CLI write it</div>
+              <pre class="font-mono text-[11px] text-slate-200 bg-slate-950 border border-slate-800 rounded-lg p-2.5 whitespace-pre-wrap break-all" id="recipeCli"></pre>
+            </div>
+            <div>
+              <div class="text-slate-300 font-semibold mb-2">Steps</div>
+              <ol id="recipeSteps" class="space-y-1.5 text-slate-400"></ol>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HTTP Status Code Explorer -->
+  <!-- Status codes -->
   <section id="status-codes" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
           <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
-            <i data-lucide="compass" class="w-4 h-4"></i> Standards Explorer
+            <i data-lucide="compass" class="w-4 h-4"></i> Standards explorer
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">HTTP Status Code Explorer</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">HTTP status codes</h2>
           <p class="text-slate-400 text-sm mt-1 max-w-2xl">
-            Complete, searchable status code directory powered by <code
-              class="text-indigo-300 font-mono">http-response-status-code</code>. Includes required RFC response headers
-            and companion error class mapping.
+            All <span data-stat="statuses"></span> codes from <code
+              class="text-indigo-300 font-mono">http-response-status-code</code>, with the
+            <code class="text-indigo-300 font-mono">http-error-kit</code> class for each error status, the headers to
+            send and the RFC that defines it.
           </p>
         </div>
-
-        <!-- Search Bar -->
         <div class="relative w-full md:w-80">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
-          <input id="statusSearch" type="text" placeholder="Search by code or phrase (e.g. 404, Teapot, Not Found)..."
-            oninput="filterStatusCodes()"
+          <input id="statusSearch" type="text" placeholder="Search: 404, teapot, ContentTooLargeError..."
+            oninput="renderStatusCodes()" aria-label="Search status codes"
             class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2 mb-6">
-        <button onclick="setStatusCategory('all')" data-cat="all"
-          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white transition">All</button>
-        <button onclick="setStatusCategory('4xx')" data-cat="4xx"
-          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">4xx
-          Client Errors</button>
-        <button onclick="setStatusCategory('5xx')" data-cat="5xx"
-          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">5xx
-          Server Errors</button>
-        <button onclick="setStatusCategory('2xx')" data-cat="2xx"
-          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">2xx
-          Success</button>
-        <button onclick="setStatusCategory('3xx')" data-cat="3xx"
-          class="cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">3xx
-          Redirection</button>
+      <div class="flex flex-wrap items-center gap-2 mb-6" id="catButtons"></div>
+      <div id="statusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- AI agents -->
+  <section id="agents" class="py-16 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
+          <i data-lucide="bot" class="w-4 h-4"></i> For AI coding agents
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Your agent writes it right</h2>
+        <p class="text-slate-400 text-sm mt-1 max-w-2xl">
+          <code class="font-mono text-indigo-300">npx @wthek/cli init</code> sets up all three for the editors it
+          finds. Each one also works on its own.
+        </p>
       </div>
 
-      <!-- Status Code Grid -->
-      <div id="statusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Rendered via JavaScript -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <i data-lucide="plug" class="w-4 h-4 text-amber-400"></i> MCP server
+          </h3>
+          <p class="mt-2 text-slate-400">8 read-only tools that run offline. Add it to <code
+              class="font-mono">.mcp.json</code> (Claude Code) or <code class="font-mono">.cursor/mcp.json</code>:</p>
+          <pre class="mt-3"><code class="language-json">{
+  "mcpServers": {
+    "wthek": { "command": "npx", "args": ["@wthek/mcp"] }
+  }
+}</code></pre>
+          <p class="mt-3 text-slate-400">VS Code, in <code class="font-mono">.vscode/mcp.json</code>:</p>
+          <pre class="mt-2"><code class="language-json">{
+  "servers": {
+    "wthek": { "type": "stdio", "command": "npx", "args": ["@wthek/mcp"] }
+  }
+}</code></pre>
+          <ul class="mt-4 space-y-1.5 text-slate-400">
+            <li><code class="font-mono text-amber-300">get_framework_recipe</code>: the verified setup for a framework
+              and validator</li>
+            <li><code class="font-mono text-amber-300">detect_project_setup</code>: reads package.json and picks the
+              recipe</li>
+            <li><code class="font-mono text-amber-300">audit_error_handling</code>: <span
+                data-stat="auditRules"></span> rules that find error-handling mistakes, with fixes</li>
+            <li><code class="font-mono text-amber-300">check_error_response</code>: checks a real error response for
+              missing headers, leaks and Problem Details mistakes</li>
+            <li><code class="font-mono text-amber-300">recommend_http_status</code>,
+              <code class="font-mono text-amber-300">lookup_http_status</code>,
+              <code class="font-mono text-amber-300">list_http_statuses</code>,
+              <code class="font-mono text-amber-300">list_supported_integrations</code></li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i> Agent skill
+          </h3>
+          <p class="mt-2 text-slate-400"><code class="font-mono">wthek-error-handling</code> teaches the agent the
+            setup for every framework, Problem Details, status codes and validation, and how to upgrade from 1.x.</p>
+          <pre class="mt-3"><code class="language-bash">npx @wthek/error-handling            # Claude Code, this project
+npx @wthek/error-handling --global   # Claude Code, every project
+npx @wthek/error-handling --agents   # Cursor, Codex and others
+npx @wthek/error-handling --github   # GitHub Copilot</code></pre>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <i data-lucide="scroll-text" class="w-4 h-4 text-cyan-400"></i> Editor rules
+          </h3>
+          <p class="mt-2 text-slate-400">A short rules block for your framework and validator, the same one
+            <code class="font-mono">init</code> adds to <code class="font-mono">.cursorrules</code>. Download it for
+            any stack from the <a href="#recipes" class="text-indigo-300 hover:text-indigo-200 underline">recipe
+              builder</a>.</p>
+          <pre class="mt-3 font-mono text-[11px] text-slate-300 bg-[#090d16] rounded-lg p-3 whitespace-pre-wrap"
+            id="rulesPreview"></pre>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Complete Ecosystem (22 Packages) -->
-  <section id="ecosystem" class="py-16">
+  <!-- Packages -->
+  <section id="packages" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-10 text-center max-w-3xl mx-auto">
         <div class="flex items-center justify-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider">
-          <i data-lucide="layers" class="w-4 h-4"></i> Complete Portfolio
+          <i data-lucide="layers" class="w-4 h-4"></i> Packages
         </div>
-        <h2 class="text-3xl font-bold text-white mt-1">The 22 Packages of @wthek</h2>
+        <h2 class="text-3xl font-bold text-white mt-1"><span data-stat="packages"></span> packages, one error model</h2>
         <p class="text-slate-400 text-sm mt-2">
-          Modular, single-responsibility libraries engineered for zero bloat and maximum interoperability.
+          Install only what your stack needs. Every package below is on npm at the version shown.
         </p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Core Group -->
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center gap-2 text-indigo-400 font-semibold text-sm">
-            <i data-lucide="shield" class="w-4 h-4"></i> Core Foundation
-          </div>
-          <ul class="space-y-2.5 text-xs">
-            <li class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-indigo-300 font-semibold">http-error-kit</span>
-                <div class="flex items-center gap-2 text-[11px]">
-                  <a href="https://github.com/Skillnter/http-error-kit" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                  <span class="text-slate-700">•</span>
-                  <a href="https://www.npmjs.com/package/http-error-kit" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-                </div>
-              </div>
-              <p class="text-slate-400 mt-0.5">Core RFC 7807/9457 error architecture & KitHttpError primitives.</p>
-            </li>
-            <li class="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-indigo-300 font-semibold">http-response-status-code</span>
-                <div class="flex items-center gap-2 text-[11px]">
-                  <a href="https://github.com/Skillnter/http-response-status-code" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                  <span class="text-slate-700">•</span>
-                  <a href="https://www.npmjs.com/package/http-response-status-code" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-                </div>
-              </div>
-              <p class="text-slate-400 mt-0.5">Canonical RFC 9110 status codes, headers, and metadata mappings.</p>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Middlewares Group -->
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
-            <i data-lucide="server" class="w-4 h-4"></i> Framework Middlewares
-          </div>
-          <ul class="space-y-2 text-xs">
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/express-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-express-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/express-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/fastify-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-fastify-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/fastify-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/hono-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-hono-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/hono-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/koa-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-koa-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/koa-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/nestjs-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-nestjs-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/nestjs-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/restify-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-restify-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/restify-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/next-error-handler</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-next-error-handler" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/next-error-handler" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/workers-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-workers-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/workers-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/elysia-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-elysia-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/elysia-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-emerald-300 font-semibold">@wthek/oak-middleware</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-oak-middleware" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/oak-middleware" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Validation & AI Diagnostics -->
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm">
-            <i data-lucide="bot" class="w-4 h-4"></i> Transformers, Protocols & AI MCP
-          </div>
-          <ul class="space-y-2 text-xs">
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/zod-transformer</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-zod-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/zod-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/zod-express-interceptor</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-zod-express-interceptor" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/zod-express-interceptor" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/typebox-transformer</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-typebox-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/typebox-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/valibot-transformer</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-valibot-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/valibot-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/mcp</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-mcp" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/mcp" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/mcp-error-formatter</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-mcp-error-formatter" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/mcp-error-formatter" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/graphql-error-formatter</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-graphql-error-formatter" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/graphql-error-formatter" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/trpc-transformer</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-trpc-transformer" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/trpc-transformer" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/connect-interceptor</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-connect-interceptor" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/connect-interceptor" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-            <li class="p-2 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
-              <span class="font-mono text-amber-300 font-semibold">@wthek/error-handling</span>
-              <div class="flex items-center gap-2 text-[11px] shrink-0">
-                <a href="https://github.com/Skillnter/wthek-error-handling" target="_blank" class="text-slate-400 hover:text-white transition">GitHub</a>
-                <span class="text-slate-700">•</span>
-                <a href="https://www.npmjs.com/package/@wthek/error-handling" target="_blank" class="text-slate-400 hover:text-rose-400 transition">npm</a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="packageGroups"></div>
     </div>
   </section>
 
@@ -700,16 +559,16 @@
       <div class="flex items-center gap-2">
         <div class="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-xs text-white">W
         </div>
-        <span class="font-medium text-slate-400">WTHek & http-error-kit Ecosystem</span>
+        <span class="font-medium text-slate-400">WTHek & http-error-kit</span>
         <span>•</span>
         <span>MIT Licensed</span>
       </div>
       <div class="flex items-center gap-6">
-        <a href="https://github.com/Skillnter" target="_blank" class="hover:text-indigo-400 transition">GitHub
-          Organization</a>
-        <a href="https://www.npmjs.com/package/http-error-kit" target="_blank"
-          class="hover:text-indigo-400 transition">npm Registry</a>
-        <a href="https://github.com/sponsors/Skillnter" target="_blank"
+        <a href="https://github.com/Skillnter" target="_blank" rel="noopener noreferrer"
+          class="hover:text-indigo-400 transition">GitHub</a>
+        <a href="https://www.npmjs.com/package/http-error-kit" target="_blank" rel="noopener noreferrer"
+          class="hover:text-indigo-400 transition">npm</a>
+        <a href="https://github.com/sponsors/Skillnter" target="_blank" rel="noopener noreferrer"
           class="hover:text-rose-400 transition flex items-center gap-1">
           <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500"></i> Sponsor
         </a>
@@ -717,693 +576,366 @@
     </div>
   </footer>
 
-  <!-- Application Logic -->
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    const DATA = window.WTHEK_DATA;
+    const Kit = window.HttpErrorKit;
 
-    // 1. Copy Install Command
-    function copyInstallCmd() {
-      const text = document.getElementById('installCmdText').innerText;
-      navigator.clipboard.writeText(text);
-      const label = document.getElementById('copyInstallLabel');
-      label.innerText = 'Copied!';
-      setTimeout(() => label.innerText = 'Copy', 2000);
+    const CHIP = 'py-2 px-3 rounded-lg text-xs font-medium border transition';
+    const CHIP_ON = `${CHIP} border-indigo-500/80 bg-indigo-950/40 text-indigo-200`;
+    const CHIP_OFF = `${CHIP} border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800`;
+    const CHIP_DISABLED = `${CHIP} border-slate-900 bg-slate-950 text-slate-600 cursor-not-allowed`;
+
+    /** Creates an element with classes and text, never parsing markup. */
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
     }
 
-    // 2. Interactive Playground Logic
-    const scenarios = {
-      validation: {
-        status: "422",
-        title: "Unprocessable Content",
-        detail: "The requested user object failed validation checks for required fields 'email' and 'age'.",
-        instance: "/api/v1/users/register",
-        type: "https://wthek.dev/errors/validation-failed",
-        includeValidation: true
-      },
-      notfound: {
-        status: "404",
-        title: "Not Found",
-        detail: "No resource was found with identifier 'usr_84920492'.",
-        instance: "/api/v1/users/usr_84920492",
-        type: "https://wthek.dev/errors/resource-not-found",
-        includeValidation: false
-      },
-      unauthorized: {
-        status: "401",
-        title: "Unauthorized",
-        detail: "Bearer token signature expired at 2026-11-24T22:15:00Z.",
-        instance: "/api/v1/billing/invoices",
-        type: "https://wthek.dev/errors/token-expired",
-        includeValidation: false
-      },
-      ratelimit: {
-        status: "429",
-        title: "Too Many Requests",
-        detail: "Exceeded rate limit allowance of 100 requests per minute. Retry after 42 seconds.",
-        instance: "/api/v1/ai/generate",
-        type: "https://wthek.dev/errors/rate-limit-exceeded",
-        includeValidation: false
-      }
-    };
+    function copyText(text, button) {
+      navigator.clipboard.writeText(text);
+      const label = button.querySelector('span') || button;
+      const before = label.textContent;
+      label.textContent = 'Copied!';
+      setTimeout(() => { label.textContent = before; }, 1500);
+    }
 
-    function loadScenario(name) {
-      const s = scenarios[name];
-      if (!s) return;
-      document.getElementById('pgStatus').value = s.status;
-      document.getElementById('pgTitle').value = s.title;
-      document.getElementById('pgDetail').value = s.detail;
-      document.getElementById('pgInstance').value = s.instance;
-      document.getElementById('pgType').value = s.type;
-      document.getElementById('pgIncludeValidation').checked = s.includeValidation;
+    function highlight(id, text) {
+      const node = document.getElementById(id);
+      node.textContent = text;
+      Prism.highlightElement(node);
+    }
+
+    // Numbers on the page come from the generated data
+    const recipeCount = Object.values(DATA.recipes).reduce((n, v) => n + Object.keys(v).length, 0);
+    const stats = {
+      recipes: recipeCount,
+      frameworks: DATA.frameworks.length,
+      statuses: DATA.statuses.length,
+      packages: DATA.packages.reduce((n, g) => n + g.items.length, 0),
+      auditRules: DATA.auditRuleCount,
+    };
+    document.querySelectorAll('[data-stat]').forEach((node) => {
+      node.textContent = stats[node.dataset.stat];
+    });
+    const versionOf = (name) =>
+      DATA.packages.flatMap((g) => g.items).find((p) => p.name === name)?.version ?? '';
+    document.getElementById('hekVersion').textContent = versionOf('http-error-kit');
+    document.getElementById('mcpVersion').textContent = DATA.builtFrom['@wthek/mcp'];
+
+    // 1. Quick start runner tabs
+    const RUNNERS = [
+      ['npm', 'npx @wthek/cli init'],
+      ['pnpm', 'pnpm dlx @wthek/cli init'],
+      ['bun', 'bunx @wthek/cli init'],
+      ['deno', 'deno run -A npm:@wthek/cli init'],
+    ];
+    function renderRunnerTabs(active) {
+      const tabs = document.getElementById('runnerTabs');
+      tabs.replaceChildren();
+      for (const [name, command] of RUNNERS) {
+        const tab = el('button', `px-2.5 py-1 rounded-md text-[11px] font-mono border transition ${name === active
+          ? 'border-indigo-500/80 bg-indigo-950/60 text-indigo-200'
+          : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'}`, name);
+        tab.onclick = () => {
+          document.getElementById('installCmdText').textContent = command;
+          renderRunnerTabs(name);
+        };
+        tabs.appendChild(tab);
+      }
+    }
+    renderRunnerTabs('npm');
+
+    // 2. Playground: real http-error-kit, real serializeKitError
+    const errorStatuses = DATA.statuses.filter((s) => s.className && s.code >= 400);
+    const HEADER_EXAMPLES = {
+      'WWW-Authenticate': 'Bearer realm="api"',
+      'Proxy-Authenticate': 'Basic realm="proxy"',
+      Allow: 'GET, POST',
+      'Retry-After': '30',
+    };
+    const HEADER_REASONS = {
+      'WWW-Authenticate': 'RFC 9110 requires it on 401',
+      'Proxy-Authenticate': 'RFC 9110 requires it on 407',
+      Allow: 'RFC 9110 requires it on 405',
+      'Retry-After': 'advised, so clients know when to retry',
+    };
+    const SAMPLE_ISSUES = [
+      { code: 'invalid_type', path: ['email'], message: 'Invalid input: expected string, received undefined' },
+      { code: 'too_small', path: ['age'], message: 'Too small: expected number to be >=18' },
+    ];
+    const SAMPLE_MESSAGES = {
+      400: 'Invalid request body', 401: 'Sign in to continue', 403: 'You cannot edit this project',
+      404: 'User 42 not found', 405: 'Use GET or POST', 409: 'This email is already registered',
+      422: 'Validation failed', 429: 'Too many requests, try again in 30 seconds',
+      503: 'Down for maintenance, back in 30 seconds',
+    };
+    const sampleMessage = (s) => SAMPLE_MESSAGES[s.code] || s.phrase;
+    let lastSampleMessage = SAMPLE_MESSAGES[404];
+    let format = 'problem';
+
+    const classSelect = document.getElementById('pgClass');
+    for (const s of errorStatuses) {
+      const option = el('option', '', `${s.code} ${s.className}`);
+      option.value = String(s.code);
+      classSelect.appendChild(option);
+    }
+    classSelect.value = '404';
+
+    function setFormat(next) {
+      format = next;
+      document.querySelectorAll('#pgFormat button').forEach((b) => {
+        b.className = b.dataset.format === next ? CHIP_ON : CHIP_OFF;
+      });
+      updatePlayground();
+    }
+
+    function selectedStatus() {
+      return errorStatuses.find((s) => String(s.code) === classSelect.value);
+    }
+
+    function onClassChange() {
+      const s = selectedStatus();
+      const header = s.headers[0];
+      document.getElementById('pgHeaderRow').classList.toggle('hidden', !header);
+      if (header) {
+        document.getElementById('pgHeaderName').textContent = header;
+        document.getElementById('pgHeaderWhy').textContent = HEADER_REASONS[header] || 'recommended';
+        document.getElementById('pgHeaderValue').value = HEADER_EXAMPLES[header] || '';
+      }
+      // Replace the sample message, never one you typed
+      const messageInput = document.getElementById('pgMessage');
+      if (messageInput.value === lastSampleMessage) {
+        lastSampleMessage = sampleMessage(s);
+        messageInput.value = lastSampleMessage;
+      }
+      if (document.getElementById('pgDetails').value === 'issues' && s.code !== 400 && s.code !== 422) {
+        document.getElementById('pgDetails').value = 'none';
+      }
       updatePlayground();
     }
 
     function updatePlayground() {
-      const status = parseInt(document.getElementById('pgStatus').value, 10);
-      const title = document.getElementById('pgTitle').value;
-      const detail = document.getElementById('pgDetail').value;
-      const instance = document.getElementById('pgInstance').value;
-      const type = document.getElementById('pgType').value;
-      const incVal = document.getElementById('pgIncludeValidation').checked;
+      const s = selectedStatus();
+      const message = document.getElementById('pgMessage').value;
+      const detailsMode = document.getElementById('pgDetails').value;
+      const instance = document.getElementById('pgInstance').value.trim();
+      const header = s.headers[0];
+      const headerValue = header ? document.getElementById('pgHeaderValue').value : '';
 
-      const payload = {
-        type,
-        title,
-        status,
-        detail,
-        instance
-      };
+      const details = detailsMode === 'object' ? { userId: '42' }
+        : detailsMode === 'issues' ? { issues: SAMPLE_ISSUES } : undefined;
 
-      if (incVal) {
-        payload.invalidParams = [
-          {
-            name: "email",
-            reason: "Must be a valid email address string",
-            code: "invalid_string"
-          },
-          {
-            name: "age",
-            reason: "Expected number >= 18, received 14",
-            code: "too_small"
-          }
-        ];
-      }
+      if (format === 'problem') Kit.KitHttpErrorConfig.useProblemDetails();
+      else Kit.KitHttpErrorConfig.resetFormatter();
 
-      const formatted = JSON.stringify(payload, null, 2);
-      const codeEl = document.getElementById('playgroundCode');
-      codeEl.textContent = formatted;
-      Prism.highlightElement(codeEl);
+      const args = [message || undefined, details];
+      if (instance) args.push(instance);
+      while (args.length && args[args.length - 1] === undefined) args.pop();
+
+      const error = new Kit[s.className](...args);
+      if (header && headerValue) error.setHeader(header, headerValue);
+      const out = Kit.serializeKitError(error);
+
+      // The code that produces it
+      const literal = (value) => JSON.stringify(value, null, 2).replace(/"([A-Za-z_$][\w$]*)":/g, '$1:');
+      const argText = args.map((a) => (a === undefined ? 'undefined' : literal(a))).join(', ');
+      const lines = [`import { ${format === 'problem' ? 'KitHttpErrorConfig, ' : ''}${s.className} } from "http-error-kit";`, ''];
+      if (format === 'problem') lines.push('KitHttpErrorConfig.useProblemDetails();', '');
+      lines.push(`throw new ${s.className}(${argText})${header && headerValue ? `\n  .setHeader(${JSON.stringify(header)}, ${JSON.stringify(headerValue)})` : ''};`);
+      highlight('pgCode', lines.join('\n'));
+
+      // The response the adapters send
+      const head = [`HTTP/1.1 ${out.status} ${s.phrase}`, `Content-Type: ${out.contentType}`];
+      for (const [name, value] of Object.entries(out.headers)) head.push(`${name}: ${value}`);
+      document.getElementById('pgHead').textContent = head.join('\n');
+      highlight('pgBody', JSON.stringify(out.body, null, 2));
     }
 
-    function copyPlaygroundOutput() {
-      const code = document.getElementById('playgroundCode').textContent;
-      navigator.clipboard.writeText(code);
-      const label = document.getElementById('copyPgLabel');
-      label.innerText = 'Copied!';
-      setTimeout(() => label.innerText = 'Copy JSON', 2000);
-    }
-
-    // 3. Framework Recipe Builder Logic
+    // 3. Recipe builder: data from @wthek/mcp, rules from @wthek/cli
     let currentFramework = 'express';
     let currentValidator = 'zod';
+    const VALIDATORS = ['zod', 'valibot', 'typebox', 'none'];
 
-    const recipes = {
-      express: {
-        zod: {
-          title: "Express + Zod Configuration",
-          packages: ["@wthek/express-middleware", "@wthek/zod-express-interceptor", "http-error-kit", "zod"],
-          code: `import express from "express";
-import { KitExpressMiddleware } from "@wthek/express-middleware";
-import { KitZodExpressInterceptor } from "@wthek/zod-express-interceptor";
-import { z } from "zod";
-
-const app = express();
-app.use(express.json());
-
-// 1. Application routes with Zod schema validation
-const UserSchema = z.object({
-  email: z.string().email(),
-  name: z.string().min(2)
-});
-
-app.post("/api/users", (req, res, next) => {
-  try {
-    const data = UserSchema.parse(req.body);
-    res.status(201).json({ success: true, data });
-  } catch (err) {
-    next(err); // Forward to interceptor
-  }
-});
-
-// 2. Intercept Zod validation errors and convert them to RFC 7807/9457 KitHttpErrors
-app.use(KitZodExpressInterceptor());
-
-// 3. Centralized error middleware (MUST be registered last)
-app.use(KitExpressMiddleware({ handleUnknownErrors: true, log: true }));
-
-app.listen(3000, () => console.log("Express API running on port 3000"));`
-        },
-        typebox: {
-          title: "Express + TypeBox Configuration",
-          packages: ["@wthek/express-middleware", "@wthek/typebox-transformer", "http-error-kit", "@sinclair/typebox"],
-          code: `import express from "express";
-import { KitExpressMiddleware } from "@wthek/express-middleware";
-import { transformTypeBoxErrors } from "@wthek/typebox-transformer";
-import { Type } from "@sinclair/typebox";
-import { Value } from "@sinclair/typebox/value";
-
-const app = express();
-app.use(express.json());
-
-const UserSchema = Type.Object({
-  email: Type.String({ format: "email" }),
-  age: Type.Number({ minimum: 18 })
-});
-
-app.post("/api/users", (req, res, next) => {
-  const errors = [...Value.Errors(UserSchema, req.body)];
-  if (errors.length > 0) {
-    return next(transformTypeBoxErrors(errors));
-  }
-  res.status(201).json({ status: "created" });
-});
-
-app.use(KitExpressMiddleware({ handleUnknownErrors: true, log: true }));`
-        },
-        valibot: {
-          title: "Express + Valibot Configuration",
-          packages: ["@wthek/express-middleware", "@wthek/valibot-transformer", "http-error-kit", "valibot"],
-          code: `import express from "express";
-import { KitExpressMiddleware } from "@wthek/express-middleware";
-import { transformValibotIssues } from "@wthek/valibot-transformer";
-import * as v from "valibot";
-
-const app = express();
-app.use(express.json());
-
-const UserSchema = v.object({
-  email: v.pipe(v.string(), v.email()),
-  name: v.pipe(v.string(), v.minLength(2))
-});
-
-app.post("/api/users", (req, res, next) => {
-  const result = v.safeParse(UserSchema, req.body);
-  if (!result.success) {
-    return next(transformValibotIssues(result.issues));
-  }
-  res.status(201).json({ status: "created" });
-});
-
-app.use(KitExpressMiddleware({ handleUnknownErrors: true, log: true }));`
-        },
-        none: {
-          title: "Express Middleware Configuration",
-          packages: ["@wthek/express-middleware", "http-error-kit"],
-          code: `import express from "express";
-import { KitExpressMiddleware } from "@wthek/express-middleware";
-import { NotFoundError } from "http-error-kit";
-
-const app = express();
-app.use(express.json());
-
-app.get("/api/example", (req, res) => {
-  throw new NotFoundError("Requested entity could not be found.");
-});
-
-// Centralized error handler
-app.use(KitExpressMiddleware({ handleUnknownErrors: true, log: true }));`
-        }
-      },
-      fastify: {
-        zod: {
-          title: "Fastify + Zod Configuration",
-          packages: ["@wthek/fastify-middleware", "@wthek/zod-transformer", "http-error-kit", "zod"],
-          code: `import Fastify from "fastify";
-import { KitFastifyMiddleware } from "@wthek/fastify-middleware";
-import { transformZodError } from "@wthek/zod-transformer";
-import { z } from "zod";
-
-const app = Fastify({ logger: true });
-
-// Register @wthek centralized error handler
-KitFastifyMiddleware(app, { handleUnknownErrors: true, log: true });
-
-const QuerySchema = z.object({ id: z.string().uuid() });
-
-app.get("/items", async (request, reply) => {
-  const parsed = QuerySchema.safeParse(request.query);
-  if (!parsed.success) {
-    throw transformZodError(parsed.error);
-  }
-  return { status: "ok" };
-});
-
-await app.listen({ port: 3000 });`
-        },
-        none: {
-          title: "Fastify Middleware Configuration",
-          packages: ["@wthek/fastify-middleware", "http-error-kit"],
-          code: `import Fastify from "fastify";
-import { KitFastifyMiddleware } from "@wthek/fastify-middleware";
-import { UnauthorizedError } from "http-error-kit";
-
-const app = Fastify();
-KitFastifyMiddleware(app, { handleUnknownErrors: true, log: true });
-
-app.get("/protected", async () => {
-  throw new UnauthorizedError("Session has expired");
-});
-
-await app.listen({ port: 3000 });`
-        }
-      },
-      hono: {
-        zod: {
-          title: "Hono + Zod Configuration",
-          packages: ["@wthek/hono-middleware", "@wthek/zod-transformer", "http-error-kit", "zod"],
-          code: `import { Hono } from "hono";
-import { KitHonoMiddleware } from "@wthek/hono-middleware";
-import { transformZodError } from "@wthek/zod-transformer";
-import { z } from "zod";
-
-const app = new Hono();
-
-// Global RFC 9457 Problem Details error boundary
-app.onError(KitHonoMiddleware({ log: true }));
-
-const Schema = z.object({ search: z.string().min(3) });
-
-app.get("/search", (c) => {
-  const parsed = Schema.safeParse(c.req.query());
-  if (!parsed.success) {
-    throw transformZodError(parsed.error);
-  }
-  return c.json({ result: [] });
-});
-
-export default app;`
-        },
-        none: {
-          title: "Hono Middleware Configuration",
-          packages: ["@wthek/hono-middleware", "http-error-kit"],
-          code: `import { Hono } from "hono";
-import { KitHonoMiddleware } from "@wthek/hono-middleware";
-import { BadRequestError } from "http-error-kit";
-
-const app = new Hono();
-app.onError(KitHonoMiddleware({ log: true }));
-
-app.get("/check", () => {
-  throw new BadRequestError("Missing query parameters");
-});
-
-export default app;`
-        }
-      },
-      koa: {
-        zod: {
-          title: "Koa + Zod Configuration",
-          packages: ["@wthek/koa-middleware", "@wthek/zod-transformer", "http-error-kit", "zod"],
-          code: `import Koa from "koa";
-import { KitKoaMiddleware } from "@wthek/koa-middleware";
-import { transformZodError } from "@wthek/zod-transformer";
-import { z } from "zod";
-
-const app = new Koa();
-
-// Register as the very first middleware to catch downstream exceptions
-app.use(KitKoaMiddleware({ handleUnknownErrors: true, log: true }));
-
-app.use(async (ctx) => {
-  const schema = z.object({ id: z.number() });
-  const parsed = schema.safeParse(ctx.query);
-  if (!parsed.success) {
-    throw transformZodError(parsed.error);
-  }
-  ctx.body = { status: "ok" };
-});
-
-app.listen(3000);`
-        },
-        none: {
-          title: "Koa Middleware Configuration",
-          packages: ["@wthek/koa-middleware", "http-error-kit"],
-          code: `import Koa from "koa";
-import { KitKoaMiddleware } from "@wthek/koa-middleware";
-import { ForbiddenError } from "http-error-kit";
-
-const app = new Koa();
-app.use(KitKoaMiddleware({ handleUnknownErrors: true, log: true }));
-
-app.use(async () => {
-  throw new ForbiddenError("Insufficient account permissions");
-});
-
-app.listen(3000);`
-        }
-      },
-      nestjs: {
-        zod: {
-          title: "NestJS + Zod Exception Filter",
-          packages: ["@wthek/nestjs-middleware", "@wthek/zod-transformer", "http-error-kit", "zod"],
-          code: `import { Module } from "@nestjs/common";
-import { APP_FILTER } from "@nestjs/core";
-import { KitNestjsExceptionFilter } from "@wthek/nestjs-middleware";
-
-@Module({
-  providers: [
-    {
-      provide: APP_FILTER,
-      useClass: KitNestjsExceptionFilter,
-    },
-  ],
-})
-export class AppModule {}`
-        },
-        none: {
-          title: "NestJS Global Filter",
-          packages: ["@wthek/nestjs-middleware", "http-error-kit"],
-          code: `import { NestFactory } from "@nestjs/core";
-import { KitNestjsExceptionFilter } from "@wthek/nestjs-middleware";
-import { AppModule } from "./app.module";
-
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.useGlobalFilters(new KitNestjsExceptionFilter({ handleUnknownErrors: true }));
-  await app.listen(3000);
-}
-bootstrap();`
-        }
-      },
-      restify: {
-        none: {
-          title: "Restify Error Formatter Configuration",
-          packages: ["@wthek/restify-middleware", "http-error-kit"],
-          code: `import restify from "restify";
-import { registerKitRestifyFormatters } from "@wthek/restify-middleware";
-import { NotFoundError } from "http-error-kit";
-
-const server = restify.createServer();
-registerKitRestifyFormatters(server);
-
-server.get("/items/:id", (req, res, next) => {
-  return next(new NotFoundError("Item not found"));
-});
-
-server.listen(8080);`
-        }
-      },
-      nextjs: {
-        none: {
-          title: "Next.js App Router & Server Actions",
-          packages: ["@wthek/next-error-handler", "http-error-kit"],
-          code: `import { NotFoundError } from "http-error-kit";
-import { KitNextRouteHandler, KitNextServerAction } from "@wthek/next-error-handler";
-
-export const GET = KitNextRouteHandler(
-  async (_req: Request) => {
-    throw new NotFoundError("Resource not found");
-  },
-  { log: true, handleUnknownErrors: true }
-);
-
-export const updateItem = KitNextServerAction(async (id: string) => {
-  if (!id) throw new NotFoundError("Missing ID");
-  return { updated: true };
-});`
-        }
-      },
-      workers: {
-        none: {
-          title: "Cloudflare Workers Fetch Handler",
-          packages: ["@wthek/workers-middleware", "http-error-kit"],
-          code: `import { NotFoundError } from "http-error-kit";
-import { KitWorkersMiddleware } from "@wthek/workers-middleware";
-
-export default {
-  fetch: KitWorkersMiddleware(
-    async (request: Request) => {
-      throw new NotFoundError("Worker route not found");
-    },
-    { log: true, handleUnknownErrors: true }
-  ),
-};`
-        }
-      },
-      elysia: {
-        none: {
-          title: "Bun + Elysia.js Error Middleware",
-          packages: ["@wthek/elysia-middleware", "http-error-kit"],
-          code: `import { Elysia } from "elysia";
-import { NotFoundError } from "http-error-kit";
-import { KitElysiaMiddleware } from "@wthek/elysia-middleware";
-
-const app = new Elysia();
-KitElysiaMiddleware(app, { log: true, handleUnknownErrors: true });
-
-app.get("/items/:id", () => {
-  throw new NotFoundError("Item not found");
-});
-
-app.listen(3000);`
-        }
-      },
-      oak: {
-        none: {
-          title: "Deno + Oak Error Middleware",
-          packages: ["@wthek/oak-middleware", "http-error-kit"],
-          code: `import { Application, Router } from "jsr:@oak/oak";
-import { NotFoundError } from "npm:http-error-kit";
-import { KitOakMiddleware } from "npm:@wthek/oak-middleware";
-
-const app = new Application();
-app.use(KitOakMiddleware({ log: true, handleUnknownErrors: true }));
-
-const router = new Router();
-router.get("/items/:id", () => {
-  throw new NotFoundError("Item not found");
-});
-
-app.use(router.routes());`
-        }
-      },
-      graphql: {
-        none: {
-          title: "Apollo Server / GraphQL Yoga Formatter",
-          packages: ["@wthek/graphql-error-formatter", "http-error-kit"],
-          code: `import { ApolloServer } from "@apollo/server";
-import { formatGraphQLError } from "@wthek/graphql-error-formatter";
-
-const server = new ApolloServer({
-  typeDefs,
-  resolvers,
-  formatError: (formattedError, error) =>
-    formatGraphQLError(formattedError, error, {
-      log: true,
-      maskUnknownErrors: true,
-    }),
-});`
-        }
-      },
-      trpc: {
-        none: {
-          title: "tRPC Bidirectional Error Transformer",
-          packages: ["@wthek/trpc-transformer", "http-error-kit"],
-          code: `import { TRPCError } from "@trpc/server";
-import { toTRPCErrorShape, fromTRPCError } from "@wthek/trpc-transformer";
-
-const shape = toTRPCErrorShape(error);
-if (shape) {
-  throw new TRPCError({ code: shape.code, message: shape.message, cause: error });
-}
-
-const kitError = fromTRPCError(trpcError);`
-        }
-      },
-      connect: {
-        none: {
-          title: "ConnectRPC / gRPC Error Interceptor",
-          packages: ["@wthek/connect-interceptor", "http-error-kit"],
-          code: `import { KitConnectInterceptor, fromConnectError } from "@wthek/connect-interceptor";
-
-const interceptors = [
-  KitConnectInterceptor({
-    log: true,
-    handleUnknownErrors: true,
-  }),
-];`
-        }
-      }
-    };
-
-    function selectFramework(fw) {
-      currentFramework = fw;
-      document.querySelectorAll('.fw-btn').forEach(btn => {
-        if (btn.getAttribute('data-framework') === fw) {
-          btn.className = 'fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition';
-        } else {
-          btn.className = 'fw-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition';
-        }
-      });
-      renderRecipe();
+    function currentRecipe() {
+      const byValidator = DATA.recipes[currentFramework];
+      return byValidator[currentValidator] || byValidator.none || Object.values(byValidator)[0];
     }
 
-    function selectValidator(val) {
-      currentValidator = val;
-      document.querySelectorAll('.val-btn').forEach(btn => {
-        if (btn.getAttribute('data-validator') === val) {
-          btn.className = 'val-btn py-2 px-3 rounded-lg text-xs font-medium border border-indigo-500/80 bg-indigo-950/40 text-indigo-200 transition';
-        } else {
-          btn.className = 'val-btn py-2 px-3 rounded-lg text-xs font-medium border border-slate-800 bg-slate-950 text-slate-300 hover:bg-slate-800 transition';
-        }
-      });
-      renderRecipe();
+    function renderRecipeButtons() {
+      const fw = document.getElementById('fwButtons');
+      fw.replaceChildren();
+      for (const name of DATA.frameworks) {
+        const b = el('button', name === currentFramework ? CHIP_ON : CHIP_OFF, DATA.frameworkLabels[name] || name);
+        b.onclick = () => { currentFramework = name; renderRecipe(); };
+        fw.appendChild(b);
+      }
+      const val = document.getElementById('valButtons');
+      val.replaceChildren();
+      const available = DATA.recipes[currentFramework];
+      for (const name of VALIDATORS) {
+        const has = Boolean(available[name]);
+        const b = el('button', !has ? CHIP_DISABLED : name === currentValidator ? CHIP_ON : CHIP_OFF,
+          DATA.validatorLabels[name]);
+        b.disabled = !has;
+        if (!has) b.title = 'This setup does not use a validator';
+        b.onclick = () => { currentValidator = name; renderRecipe(); };
+        val.appendChild(b);
+      }
     }
 
     function renderRecipe() {
-      const fwData = recipes[currentFramework] || recipes.express;
-      const data = fwData[currentValidator] || fwData['none'] || recipes.express.zod;
-
-      document.getElementById('recipeTitle').innerText = data.title;
-      document.getElementById('recipePackagesBadge').innerText = data.packages.length + ' Packages: ' + data.packages.join(', ');
-
-      const codeEl = document.getElementById('recipeCode');
-      codeEl.textContent = data.code;
-      Prism.highlightElement(codeEl);
+      if (!DATA.recipes[currentFramework][currentValidator]) {
+        currentValidator = DATA.recipes[currentFramework].none ? 'none' : Object.keys(DATA.recipes[currentFramework])[0];
+      }
+      renderRecipeButtons();
+      const recipe = currentRecipe();
+      const fwLabel = DATA.frameworkLabels[currentFramework] || currentFramework;
+      document.getElementById('recipeTitle').textContent =
+        currentValidator === 'none' ? fwLabel : `${fwLabel} + ${DATA.validatorLabels[currentValidator]}`;
+      document.getElementById('recipeDescription').textContent = recipe.description;
+      highlight('recipeCode', recipe.code);
+      document.getElementById('recipeInstall').textContent = `npm install ${recipe.packages.join(' ')}`;
+      document.getElementById('recipeCli').textContent =
+        `npx @wthek/cli init --framework ${currentFramework}${currentValidator === 'none' ? '' : ` --validator ${currentValidator}`}`;
+      const steps = document.getElementById('recipeSteps');
+      steps.replaceChildren(...recipe.instructions.map((step) => el('li', '', step)));
+      document.getElementById('rulesPreview').textContent = recipe.rules;
     }
 
-    function copyRecipeCode() {
-      const code = document.getElementById('recipeCode').textContent;
-      navigator.clipboard.writeText(code);
-      const label = document.getElementById('copyRecipeLabel');
-      label.innerText = 'Copied!';
-      setTimeout(() => label.innerText = 'Copy Recipe', 2000);
-    }
-
-    function downloadCursorRules() {
-      const fwData = recipes[currentFramework] || recipes.express;
-      const data = fwData[currentValidator] || fwData['none'] || recipes.express.zod;
-      const primaryPkg = data.packages[0] || `@wthek/${currentFramework}-middleware`;
-      const content = `# WTHek Architecture Rules for ${currentFramework.toUpperCase()}
-- Format ALL API errors using RFC 7807/9457 Problem Details.
-- Never return raw \`{ error: "message" }\` JSON structures.
-- Use \`${primaryPkg}\` and \`http-error-kit\` classes (NotFoundError, BadRequestError, etc.).
-- Ensure validation pipelines transform field errors using standard invalidParams format.
-- Use HTTP status constants from \`http-response-status-code\`.`;
-
-      const blob = new Blob([content], { type: 'text/plain' });
+    function downloadRules() {
+      const blob = new Blob([`${currentRecipe().rules}\n`], { type: 'text/plain' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = el('a');
       a.href = url;
       a.download = '.cursorrules';
       document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
+      a.remove();
       URL.revokeObjectURL(url);
     }
 
-    // 4. HTTP Status Codes Data & Explorer
-    const statusCodes = [
-      { code: 200, name: "OK", rfc: "RFC 9110", cat: "2xx", desc: "Standard response for successful HTTP requests.", headers: ["ETag", "Content-Type"] },
-      { code: 201, name: "Created", rfc: "RFC 9110", cat: "2xx", desc: "Request succeeded and led to resource creation.", headers: ["Location", "ETag"] },
-      { code: 204, name: "No Content", rfc: "RFC 9110", cat: "2xx", desc: "Request succeeded, no body returned in response.", headers: [] },
-      { code: 301, name: "Moved Permanently", rfc: "RFC 9110", cat: "3xx", desc: "Target resource has been assigned a new permanent URI.", headers: ["Location", "Cache-Control"] },
-      { code: 304, name: "Not Modified", rfc: "RFC 9110", cat: "3xx", desc: "Conditional GET verified resource is fresh.", headers: ["ETag", "Cache-Control"] },
-      { code: 400, name: "Bad Request", rfc: "RFC 9110", cat: "4xx", desc: "Malformed syntax or invalid request framing.", errorClass: "BadRequestError", headers: [] },
-      { code: 401, name: "Unauthorized", rfc: "RFC 9110", cat: "4xx", desc: "Authentication credentials missing or invalid.", errorClass: "UnauthorizedError", headers: ["WWW-Authenticate"] },
-      { code: 403, name: "Forbidden", rfc: "RFC 9110", cat: "4xx", desc: "Server understood credentials but denies access.", errorClass: "ForbiddenError", headers: [] },
-      { code: 404, name: "Not Found", rfc: "RFC 9110", cat: "4xx", desc: "Target origin server has no current representation.", errorClass: "NotFoundError", headers: [] },
-      { code: 405, name: "Method Not Allowed", rfc: "RFC 9110", cat: "4xx", desc: "Target resource does not support method.", errorClass: "MethodNotAllowedError", headers: ["Allow"] },
-      { code: 409, name: "Conflict", rfc: "RFC 9110", cat: "4xx", desc: "Conflict with current state of target resource.", errorClass: "ConflictError", headers: [] },
-      { code: 410, name: "Gone", rfc: "RFC 9110", cat: "4xx", desc: "Target resource was permanently deleted.", errorClass: "GoneError", headers: [] },
-      { code: 422, name: "Unprocessable Content", rfc: "RFC 9110", cat: "4xx", desc: "Semantic or validation validation failure in payload.", errorClass: "UnprocessableEntityError", headers: [] },
-      { code: 429, name: "Too Many Requests", rfc: "RFC 6585", cat: "4xx", desc: "Client sent too many requests in given timeframe.", errorClass: "TooManyRequestsError", headers: ["Retry-After"] },
-      { code: 500, name: "Internal Server Error", rfc: "RFC 9110", cat: "5xx", desc: "Server encountered an unexpected condition.", errorClass: "InternalServerError", headers: [] },
-      { code: 502, name: "Bad Gateway", rfc: "RFC 9110", cat: "5xx", desc: "Invalid response from upstream inbound gateway.", errorClass: "BadGatewayError", headers: [] },
-      { code: 503, name: "Service Unavailable", rfc: "RFC 9110", cat: "5xx", desc: "Server currently overloaded or down for maintenance.", errorClass: "ServiceUnavailableError", headers: ["Retry-After"] },
-      { code: 504, name: "Gateway Timeout", rfc: "RFC 9110", cat: "5xx", desc: "Timed out waiting for upstream gateway response.", errorClass: "GatewayTimeoutError", headers: [] }
-    ];
+    // 4. Status code explorer
+    const CATEGORIES = [['all', 'All'], ['1xx', '1xx Informational'], ['2xx', '2xx Success'],
+      ['3xx', '3xx Redirection'], ['4xx', '4xx Client errors'], ['5xx', '5xx Server errors']];
+    const CAT_COLORS = {
+      '1xx': 'bg-slate-800 text-slate-300 border-slate-700',
+      '2xx': 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60',
+      '3xx': 'bg-cyan-950/80 text-cyan-300 border-cyan-800/60',
+      '4xx': 'bg-amber-950/80 text-amber-300 border-amber-800/60',
+      '5xx': 'bg-rose-950/80 text-rose-300 border-rose-800/60',
+    };
+    let currentCategory = '4xx';
+    const categoryOf = (code) => `${String(code)[0]}xx`;
 
-    let currentCategory = 'all';
-
-    function setStatusCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.getAttribute('data-cat') === cat) {
-          btn.className = 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white transition';
-        } else {
-          btn.className = 'cat-btn px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
-        }
-      });
-      renderStatusCodes();
-    }
-
-    function filterStatusCodes() {
-      renderStatusCodes();
+    function renderCategoryButtons() {
+      const bar = document.getElementById('catButtons');
+      bar.replaceChildren();
+      for (const [cat, label] of CATEGORIES) {
+        const b = el('button', `px-3 py-1 rounded-full text-xs font-medium transition ${cat === currentCategory
+          ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`, label);
+        b.onclick = () => { currentCategory = cat; renderCategoryButtons(); renderStatusCodes(); };
+        bar.appendChild(b);
+      }
     }
 
     function renderStatusCodes() {
-      const q = (document.getElementById('statusSearch').value || '').toLowerCase().trim();
+      const q = document.getElementById('statusSearch').value.toLowerCase().trim();
       const grid = document.getElementById('statusGrid');
-      grid.innerHTML = '';
-
-      const filtered = statusCodes.filter(item => {
-        const matchesCat = currentCategory === 'all' || item.cat === currentCategory;
-        const matchesQuery = !q || item.code.toString().includes(q) || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || (item.errorClass && item.errorClass.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
+      const shown = DATA.statuses.filter((s) => {
+        if (currentCategory !== 'all' && categoryOf(s.code) !== currentCategory) return false;
+        if (!q) return true;
+        return [String(s.code), s.phrase, s.name, s.className || ''].some((v) => v.toLowerCase().includes(q));
       });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="col-span-full py-8 text-center text-slate-500 text-sm">No HTTP status codes match your filter query.</div>';
+      if (shown.length === 0) {
+        grid.replaceChildren(el('div', 'col-span-full py-8 text-center text-slate-500 text-sm',
+          'No status code matches your search.'));
         return;
       }
-
-      filtered.forEach(item => {
-        let badgeColor = 'bg-slate-800 text-slate-300 border-slate-700';
-        if (item.cat === '2xx') badgeColor = 'bg-emerald-950/80 text-emerald-300 border-emerald-800/60';
-        if (item.cat === '3xx') badgeColor = 'bg-cyan-950/80 text-cyan-300 border-cyan-800/60';
-        if (item.cat === '4xx') badgeColor = 'bg-amber-950/80 text-amber-300 border-amber-800/60';
-        if (item.cat === '5xx') badgeColor = 'bg-rose-950/80 text-rose-300 border-rose-800/60';
-
-        const card = document.createElement('div');
-        card.className = 'p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 hover:border-slate-700 transition flex flex-col justify-between';
-
-        let headerBadges = item.headers.length > 0
-          ? item.headers.map(h => `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-indigo-300 border border-slate-800">${h}</span>`).join(' ')
-          : '<span class="text-[10px] text-slate-600 font-mono">None</span>';
-
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono font-bold text-lg text-white">${item.code}</span>
-              <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeColor}">${item.cat.toUpperCase()}</span>
-            </div>
-            <h4 class="text-sm font-semibold text-slate-200 mt-1">${item.name}</h4>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${item.desc}</p>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 space-y-2 text-[11px]">
-            ${item.errorClass ? `
-              <div class="flex items-center justify-between">
-                <span class="text-slate-500">Error Class:</span>
-                <code class="font-mono text-indigo-300">${item.errorClass}</code>
-              </div>
-            ` : ''}
-            <div class="flex items-center justify-between">
-              <span class="text-slate-500">Headers:</span>
-              <div class="flex gap-1">${headerBadges}</div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+      grid.replaceChildren(...shown.map((s) => {
+        const card = el('div', 'p-4 rounded-xl bg-slate-900/60 border border-slate-800/90 hover:border-slate-700 transition flex flex-col justify-between');
+        const top = el('div');
+        const row = el('div', 'flex items-center justify-between gap-2');
+        row.append(el('span', 'font-mono font-bold text-lg text-white', String(s.code)),
+          el('span', `px-2 py-0.5 rounded text-[11px] font-semibold border ${CAT_COLORS[categoryOf(s.code)]}`, categoryOf(s.code)));
+        top.append(row, el('h4', 'text-sm font-semibold text-slate-200 mt-1', s.phrase),
+          el('div', 'text-[11px] font-mono text-slate-500 mt-0.5', s.name));
+        const meta = el('div', 'mt-4 pt-3 border-t border-slate-800/80 space-y-2 text-[11px]');
+        if (s.className) {
+          const r = el('div', 'flex items-center justify-between');
+          r.append(el('span', 'text-slate-500', 'Error class'), el('code', 'font-mono text-indigo-300', s.className));
+          meta.appendChild(r);
+        }
+        const h = el('div', 'flex items-center justify-between gap-2');
+        const badges = el('div', 'flex flex-wrap gap-1 justify-end');
+        if (s.headers.length) {
+          for (const name of s.headers) badges.appendChild(el('span', 'px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-indigo-300 border border-slate-800', name));
+        } else {
+          badges.appendChild(el('span', 'text-[10px] text-slate-600 font-mono', 'None'));
+        }
+        h.append(el('span', 'text-slate-500', 'Headers'), badges);
+        meta.appendChild(h);
+        if (s.rfc) {
+          const r = el('div', 'flex items-center justify-between');
+          const link = el('a', 'text-slate-400 hover:text-indigo-300 underline', 'Specification');
+          link.href = s.rfc;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          r.append(el('span', 'text-slate-500', 'Defined in'), link);
+          meta.appendChild(r);
+        }
+        card.append(top, meta);
+        return card;
+      }));
     }
 
-    // Initial Renders
-    updatePlayground();
+    // 5. Packages, with the versions on npm
+    const GROUP_STYLE = {
+      Core: ['shield', 'text-indigo-400', 'text-indigo-300'],
+      Frameworks: ['server', 'text-emerald-400', 'text-emerald-300'],
+      Protocols: ['network', 'text-cyan-400', 'text-cyan-300'],
+      Validation: ['check-circle', 'text-amber-400', 'text-amber-300'],
+      'Tooling and AI agents': ['bot', 'text-violet-400', 'text-violet-300'],
+    };
+    function renderPackages() {
+      const root = document.getElementById('packageGroups');
+      root.replaceChildren(...DATA.packages.map(({ group, items }) => {
+        const [icon, headColor, nameColor] = GROUP_STYLE[group] || ['box', 'text-slate-300', 'text-slate-200'];
+        const box = el('div', 'bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3');
+        const head = el('div', `flex items-center gap-2 font-semibold text-sm ${headColor}`);
+        const i = el('i', 'w-4 h-4');
+        i.setAttribute('data-lucide', icon);
+        head.append(i, el('span', '', group));
+        const list = el('ul', 'space-y-2 text-xs');
+        for (const p of items) {
+          const li = el('li', 'p-2.5 rounded-lg bg-slate-950/80 border border-slate-800/80');
+          const row = el('div', 'flex items-center justify-between gap-2');
+          const name = el('span', `font-mono font-semibold ${nameColor}`, p.name);
+          const links = el('div', 'flex items-center gap-2 text-[11px] shrink-0');
+          const gh = el('a', 'text-slate-400 hover:text-white transition', 'GitHub');
+          gh.href = p.github; gh.target = '_blank'; gh.rel = 'noopener noreferrer';
+          const npm = el('a', 'text-slate-400 hover:text-rose-400 transition', `npm ${p.version}`);
+          npm.href = p.npm; npm.target = '_blank'; npm.rel = 'noopener noreferrer';
+          links.append(gh, el('span', 'text-slate-700', '•'), npm);
+          row.append(name, links);
+          li.append(row, el('p', 'text-slate-400 mt-1 leading-relaxed', p.description));
+          list.appendChild(li);
+        }
+        box.append(head, list);
+        return box;
+      }));
+    }
+
+    // Initial render
+    setFormat('problem');
+    onClassChange();
     renderRecipe();
+    renderCategoryButtons();
     renderStatusCodes();
+    renderPackages();
+    Prism.highlightAll();
+    lucide.createIcons();
   </script>
 </body>
 

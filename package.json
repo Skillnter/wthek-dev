@@ -1,0 +1,16 @@
+{
+  "name": "wthek-dev",
+  "private": true,
+  "description": "Builds the data the wthek.dev page reads from the published @wthek packages.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-data.mjs"
+  },
+  "devDependencies": {
+    "@wthek/cli": "^1.0.0",
+    "@wthek/mcp": "^2.0.0",
+    "esbuild": "^0.25.0",
+    "http-error-kit": "^2.0.0",
+    "http-response-status-code": "^2.0.0"
+  }
+}

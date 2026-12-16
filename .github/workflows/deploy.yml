@@ -25,15 +25,27 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+
+      # Rebuild the page data from the packages on npm, so the site shows what is published
+      - name: Build data
+        run: npm install --no-audit --no-fund && npm run build
+
+      - name: Collect the site
+        run: |
+          mkdir _site
+          cp -R index.html .nojekyll data vendor _site/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: "."
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
